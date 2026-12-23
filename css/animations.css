@@ -1,0 +1,68 @@
+@view-transition { navigation: auto; }
+
+body { animation: fondu 0.5s ease; }
+@keyframes fondu { from { opacity: 0; } }
+
+nav a, .btn-sombre, .btn-contour, .option-label, article.carte,
+.champ-formulaire input, .champ-formulaire textarea {
+  transition: background-color .25s, color .25s, border-color .25s, box-shadow .25s, transform .25s;
+}
+article.carte:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(24,24,27,.07); }
+article.question-carte:hover { transform: none; }
+.btn-sombre:hover, .btn-contour:hover { transform: translateY(-2px); }
+.option-label:hover { transform: translateX(4px); }
+.champ-formulaire input:focus, .champ-formulaire textarea:focus { box-shadow: 0 0 0 3px rgba(180,138,106,.25); }
+
+.visuel-organique { animation: forme 9s ease-in-out infinite alternate; }
+@keyframes forme { to { border-radius: 28% 42% 24% 36% / 40% 32% 38% 22%; } }
+
+.tableau-simple tbody tr { transition: background-color .25s; }
+.tableau-simple tbody tr:hover { background-color: var(--fond-creme); }
+
+.hero-accueil { background: transparent; border: none; }
+
+/* Diplôme : agrandissement au clic au lieu du survol */
+.cadre-diplome:hover { position: static; transform: none; width: 100%; max-width: none; height: 240px; box-shadow: none; border: 1px solid var(--bordure-douce); }
+.cadre-diplome:hover .image-diplome { width: 220px; height: 330px; }
+.zoom { --l: min(85vw, 105vh); margin: auto; padding: 0; border: none; border-radius: 14px; width: var(--l); height: calc(var(--l) * 2 / 3); overflow: hidden; cursor: zoom-out; }
+.zoom { animation: zoom .3s ease; }
+.zoom::backdrop { background: rgba(0,0,0,.6); }
+.zoom img { position: absolute; top: 50%; left: 50%; width: calc(var(--l) * 2 / 3); height: var(--l); object-fit: contain; transform: translate(-50%,-50%) rotate(-90deg); }
+@keyframes zoom { from { opacity: 0; transform: scale(.85); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Mode nuit */
+:root[data-theme="dark"] { color-scheme: dark; --fond-creme: #0f1420; --texte-noir: #f1ede8; --texte-gris: #b6b9c4; --accent-bronze: #d3a783; --bordure-douce: #2b3346; }
+[data-theme="dark"] section:not(.hero-accueil), [data-theme="dark"] .carte-service, [data-theme="dark"] .option-label,
+[data-theme="dark"] .champ-formulaire input, [data-theme="dark"] .champ-formulaire textarea, [data-theme="dark"] .message-confirmation { background-color: #171e2e; border-color: var(--bordure-douce); }
+[data-theme="dark"] .btn-sombre, [data-theme="dark"] nav a.active, [data-theme="dark"] nav a:hover, [data-theme="dark"] .carte-service:hover .badge-fleche { color: #0f1420; }
+body, section, header, footer { transition: background-color .4s, color .4s; }
+.bouton-theme { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--bordure-douce); background: transparent; cursor: pointer; font-size: 1.1rem; }
+.bouton-theme:hover { rotate: 20deg; }
+
+/* Matières */
+.choix-matieres { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.choix-matieres button { font: inherit; font-weight: 600; color: var(--texte-noir); background: var(--fond-creme); border: 1px solid var(--bordure-douce); border-radius: 18px; padding: 1.2rem; cursor: pointer; transition: transform .25s, border-color .25s, box-shadow .25s; }
+.choix-matieres span { display: block; font-size: 2rem; margin-bottom: .4rem; }
+.choix-matieres button:hover, .choix-matieres button[aria-pressed="true"] { border-color: var(--accent-bronze); transform: translateY(-5px); box-shadow: 0 10px 25px rgba(180,138,106,.3); }
+.panneau-matiere { margin-top: 1.5rem; padding: 1.5rem; border-left: 4px solid var(--accent-bronze); background: var(--fond-creme); border-radius: 0 14px 14px 0; }
+
+/* Passions */
+.carte-service.retournable { perspective: 900px; cursor: pointer; }
+.interieur { display: grid; height: 100%; min-height: 210px; transform-style: preserve-3d; transition: transform .6s; }
+.interieur > * { grid-area: 1 / 1; align-self: center; text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.interieur > p { transform: rotateY(180deg); }
+.grande-icone { display: block; font-size: 3rem; margin-bottom: 1rem; }
+.retournable:hover .interieur, .retournable:focus-visible .interieur, .retournable.retournee .interieur { transform: rotateY(180deg); }
+
+section h1 { font-size: 1.5rem; margin-bottom: 1rem; }
+section h1.titre-barre-gauche { font-size: 2.3rem; margin: 0; }
+section h1.hero-titre { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 1.2rem; }
+
+/* Zoom au survol : la grande image ne bloque pas la souris */
+.zoom { position: fixed; inset: 0; z-index: 1000; pointer-events: none; box-shadow: 0 20px 60px rgba(0,0,0,.45), 0 0 0 100vmax rgba(0,0,0,.55); }
+.zoom { background: #fff; }
+.zoom[hidden] { display: none; }

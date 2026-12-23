@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - Roua Kammoun</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <header>
+    <div class="entete-contenu">
+      <a href="index.html" class="logo-texte">Roua Kammoun</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="parcours.html">Parcours</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="stages.html">Stages</a></li>
+          <li><a href="evenements.html">Événements</a></li>
+          <li><a href="projets.html">Matières &amp; Projets</a></li>
+          <li><a href="passions.html">Passions</a></li>
+          <li><a href="quiz.html" class="active">Quiz</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="temoignage.html">Témoignage IIT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="entete-section-ligne">
+        <h1 class="titre-barre-gauche">Quiz interactif</h1>
+        <p class="description-droite">Teste tes connaissances en HTML, CSS et JavaScript.</p>
+      </div>
+      <form id="formulaire-quiz" class="quiz-formulaire">
+        <div id="conteneur-questions"></div>
+        <div class="groupe-boutons quiz-actions">
+          <button type="submit" class="btn-sombre">Valider mes réponses</button>
+          <button type="button" id="btn-reinitialiser" class="btn-contour">Recommencer</button>
+        </div>
+      </form>
+      <div id="resultat-quiz" class="resultat-quiz" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 — Roua Kammoun | Programmation Web I — IIT</p>
+  </footer>
+
+  <script src="js/quiz.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
