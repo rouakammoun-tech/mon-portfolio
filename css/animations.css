@@ -1,4 +1,3 @@
-@view-transition { navigation: auto; }
 
 body { animation: fondu 0.5s ease; }
 @keyframes fondu { from { opacity: 0; } }

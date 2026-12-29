@@ -1,7 +1,3 @@
-/* =========================================================
-   Style personnel épuré - Projet Programmation Web I
-   ========================================================= */
-
 :root {
   --fond-creme: #faf8f5;
   --texte-noir: #18181b;
@@ -20,8 +16,8 @@ body {
   font-family: "Segoe UI", Arial, Helvetica, sans-serif;
   background-color: var(--fond-creme);
   color: var(--texte-noir);
-  line-height: 1.6;
-  min-height: 100vh;
+  line-height: 1.6; /*interligne */
+  min-height: 100vh; /* Au moins toute la hauteur de l'écran */
   display: flex;
   flex-direction: column;
 }
@@ -39,8 +35,8 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
+  flex-wrap: wrap; /*retour à la ligne si l'écran est trop petit */
+  gap: 1rem; /* espace entre les éléments */
 }
 
 .logo-texte {
@@ -49,7 +45,6 @@ header {
   color: var(--texte-noir);
   text-decoration: none;
 }
-
 nav ul {
   list-style: none;
   display: flex;
@@ -123,39 +118,26 @@ main {
   margin-bottom: 2.5rem;
 }
 
-.btn-sombre {
+.btn-sombre, .btn-contour {
   display: inline-block;
-  background-color: var(--texte-noir);
-  color: #ffffff;
   text-decoration: none;
   padding: 0.75rem 1.5rem;
   border-radius: 999px;
   font-size: 0.92rem;
   font-weight: 500;
-  border: 1px solid var(--texte-noir);
+  border: 1px solid;
   cursor: pointer;
 }
 
-.btn-sombre:hover {
-  background-color: var(--accent-bronze);
-  border-color: var(--accent-bronze);
+.btn-sombre { 
+  background: var(--texte-noir); 
+  border-color: var(--texte-noir); 
+  color: #fff; 
 }
-
-.btn-contour {
-  display: inline-block;
-  background-color: transparent;
-  color: var(--texte-noir);
-  text-decoration: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 999px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  border: 1px solid #d4d4d8;
-  cursor: pointer;
-}
-
-.btn-contour:hover {
-  border-color: var(--texte-noir);
+.btn-contour { 
+  background: transparent; 
+  border-color: #d4d4d8; 
+  color: var(--texte-noir); 
 }
 
 /* Petite ligne de mots-clés / domaines en bas de la colonne gauche */
@@ -226,18 +208,6 @@ footer {
   font-size: 0.88rem;
   color: var(--texte-gris);
   background-color: var(--fond-creme);
-}
-
-/* Responsive mobile : 1 seule colonne */
-@media (max-width: 850px) {
-  .hero-accueil {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .visuel-organique {
-    max-height: 320px;
-  }
 }
 
 /* =========================================================
@@ -430,32 +400,6 @@ footer {
   margin-bottom: 2rem;
 }
 
-.badge-icone {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid #e5dfd5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent-bronze);
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.badge-fleche {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid #ece7df;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--texte-noir);
-  font-size: 0.95rem;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
 .carte-service:hover .badge-fleche {
   background-color: var(--texte-noir);
   color: #ffffff;
@@ -481,18 +425,6 @@ footer {
   line-height: 1.6;
 }
 
-@media (max-width: 1024px) {
-  .grille-4 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .grille-4 {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* =========================================================
    Conteneur vidéo (page Passions)
    ========================================================= */
@@ -515,24 +447,20 @@ footer {
 /* =========================================================
    Styles pour la page Quiz interactif
    ========================================================= */
-
-.quiz-formulaire {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-}
-
-#conteneur-questions {
+.quiz-formulaire, #conteneur-questions, .options-quiz,
+.formulaire-contact, .champ-formulaire {
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
 }
 
-.options-quiz {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  margin-top: 0.7rem;
+.options-quiz { 
+  gap: 0.55rem; 
+  margin-top: 0.7rem; 
+}
+
+.champ-formulaire { 
+  gap: 0.4rem; 
 }
 
 .option-label {
@@ -599,18 +527,6 @@ footer {
   align-items: start;
 }
 
-.formulaire-contact {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.champ-formulaire {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
 .champ-formulaire label {
   font-size: 0.9rem;
   font-weight: 600;
@@ -667,7 +583,17 @@ footer {
 }
 
 @media (max-width: 850px) {
+  .hero-accueil,
+  .grille-4,
   .grille-contact {
     grid-template-columns: 1fr;
+  }
+
+  .hero-accueil {
+    gap: 2rem;
+  }
+
+  .visuel-organique {
+    max-height: 320px;
   }
 }
